@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf7ee">
+  <meta name="description" content="Join Advitiya and Rashi as they begin their forever together. Wedding celebrations, dates, and RSVP.">
+  <title>Advitiya &amp; Rashi — Wedding Celebration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #fbf7ee;
+      --paper: #fffdf8;
+      --wine: #741e2c;
+      --wine-dark: #4d1420;
+      --rose: #b87270;
+      --gold: #b99454;
+      --ink: #342522;
+      --muted: #82736d;
+      --line: rgba(116, 30, 44, .18);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "DM Sans", sans-serif;
+      --script: "Great Vibes", cursive;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
+    body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    button, input, select { font: inherit; }
+    .topbar { position: sticky; z-index: 20; top: 0; background: rgba(251,247,238,.93); border-bottom: 1px solid rgba(116,30,44,.1); backdrop-filter: blur(14px); }
+    .nav { width: min(1160px, calc(100% - 48px)); min-height: 72px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { color: var(--wine); font: 600 25px/1 var(--serif); text-decoration: none; white-space: nowrap; }
+    .brand span { color: var(--gold); font-style: italic; }
+    .nav-links { display: flex; align-items: center; gap: clamp(18px, 3vw, 38px); }
+    .nav-links a { color: #584844; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-decoration: none; text-transform: uppercase; transition: color .2s; }
+    .nav-links a:hover { color: var(--rose); }
+    .nav-links .nav-rsvp { padding: 12px 19px; color: white; background: var(--wine); border-radius: 99px; }
+    .menu-toggle { display: none; border: 1px solid var(--line); border-radius: 50%; width: 42px; height: 42px; color: var(--wine); background: transparent; font-size: 20px; }
+
+    .hero { min-height: min(800px, calc(100svh - 72px)); min-height: max(650px, min(800px, calc(100svh - 72px))); position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: center; background: #f1e6d5; }
+    .hero::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(251,247,238,.99) 0%, rgba(251,247,238,.97) 39%, rgba(251,247,238,.58) 62%, rgba(251,247,238,.12) 100%); }
+    .hero-art { position: absolute; z-index: -2; inset: 0 0 0 auto; width: 64%; height: 100%; object-fit: cover; object-position: center 58%; }
+    .hero-inner { position: relative; z-index: 2; width: min(1160px, calc(100% - 48px)); margin: 0 auto; padding: 72px 0 96px; }
+    .hero-copy { max-width: 610px; text-align: center; }
+    .hero-cover-ganesha { width: clamp(90px, 11vw, 132px); height: auto; margin: 0 auto 8px; object-fit: contain; filter: saturate(.85) contrast(.96); }
+    .hero-initial { display: inline-block; font-size: 1.16em; line-height: .8; }
+    .hero-lantern { position: absolute; z-index: 1; top: 0; transform-origin: top center; animation: lantern-sway 6s ease-in-out infinite; pointer-events: none; }
+    .hero-lantern--left { left: 8%; }
+    .hero-lantern--inner-left { left: 22%; animation-delay: 1.2s; }
+    .hero-lantern--right { right: 10%; animation-delay: .6s; }
+    .hero-lantern--inner-right { right: 24%; animation-delay: 1.8s; }
+    .hero-lantern__string { width: 1px; height: 64px; margin: 0 auto; background: rgba(185,148,84,.7); }
+    .hero-lantern__body { position: relative; width: 36px; height: 48px; margin: 0 auto; border-radius: 8px 8px 16px 16px; background: linear-gradient(180deg, #f3dfaa, #bd8e40); box-shadow: 0 0 20px rgba(201,165,93,.55), inset 0 0 9px rgba(255,255,255,.35); }
+    .hero-lantern__body::before { position: absolute; inset: 8px; border-radius: 999px; background: rgba(255,250,224,.72); filter: blur(2px); content: ""; }
+    .hero-lantern__tassel { width: 8px; height: 8px; margin: 0 auto; border-radius: 50%; background: var(--gold); box-shadow: 0 3px 5px rgba(70,35,20,.12); }
+    @keyframes lantern-sway { 0%, 100% { transform: rotate(-3.5deg); } 50% { transform: rotate(3.5deg); } }
+    .floating-lantern-field { position: fixed; z-index: 12; inset: 0; overflow: hidden; pointer-events: none; }
+    .floating-lantern { position: absolute; top: 0; left: var(--left); width: var(--size); aspect-ratio: .68; opacity: 0; filter: drop-shadow(0 0 9px rgba(201,165,93,.35)); animation: lantern-float-up var(--duration) linear var(--delay) infinite; will-change: transform, opacity; }
+    .floating-lantern__art { width: 100%; height: 100%; object-fit: contain; }
+    @keyframes lantern-float-up {
+      0% { opacity: 0; transform: translate3d(0, 110vh, 0) rotate(-5deg); }
+      10% { opacity: .48; }
+      50% { opacity: .48; transform: translate3d(var(--mid-drift), 50vh, 0) rotate(2deg); }
+      90% { opacity: .42; }
+      100% { opacity: 0; transform: translate3d(var(--drift), -10vh, 0) rotate(var(--twist)); }
+    }
+    .ganesha { color: var(--wine); font-family: var(--serif); font-size: 17px; letter-spacing: .12em; margin: 0 0 24px; }
+    .eyebrow { display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--gold); font-size: 10px; letter-spacing: .32em; text-transform: uppercase; }
+    .eyebrow::before, .eyebrow::after { content: ""; width: 35px; height: 1px; background: var(--gold); opacity: .72; }
+    .hero h1 { margin: 20px 0 0; color: var(--wine); font: 400 clamp(64px, 8vw, 108px)/.79 var(--script); font-family: cursive; }
+    .hero-amp { display: block; margin: 7px 0 4px; color: var(--gold); font: 400 clamp(25px, 3vw, 40px)/1 var(--serif); }
+    .hero-date { margin: 32px 0 0; color: #57443d; font: 500 18px/1.4 var(--serif); letter-spacing: .24em; text-transform: uppercase; }
+    .hero-place { margin: 8px 0 0; color: var(--muted); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; }
+    .hero-cta { display: inline-flex; align-items: center; gap: 10px; margin-top: 31px; padding: 14px 24px; color: white; background: var(--wine); border-radius: 99px; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-decoration: none; text-transform: uppercase; transition: transform .2s, background .2s; }
+    .hero-cta:hover { background: var(--wine-dark); transform: translateY(-2px); }
+    .hero-cta span { font-size: 17px; }
+    .hero-ornament { position: absolute; right: 5%; bottom: 32px; color: rgba(116,30,44,.64); font: 28px var(--serif); }
+    .intro { padding: 70px 24px 76px; background: var(--wine); color: #fff7ea; text-align: center; }
+    .intro p { max-width: 720px; margin: auto; font: italic 26px/1.55 var(--serif); }
+    .intro .heart { display: block; margin-top: 14px; color: #e8c98b; font-size: 18px; }
+
+    .section { padding: 105px 24px; }
+    .section-inner { width: min(1120px, 100%); margin: auto; }
+    .section-heading { max-width: 650px; margin: 0 auto 55px; text-align: center; }
+    .section-heading .eyebrow { margin: 0 0 14px; }
+    .section-heading h2 { margin: 0; color: var(--wine); font: 500 clamp(43px, 6vw, 68px)/.98 var(--serif); }
+    .section-heading > p:last-child { margin: 15px 0 0; color: var(--muted); font: 19px/1.5 var(--serif); }
+    .couple-section { background: var(--paper); }
+    .couple-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; max-width: 900px; margin: auto; }
+    .person { position: relative; padding: 14px 14px 30px; background: var(--cream); text-align: center; }
+    .person::before { content: ""; position: absolute; inset: 7px; border: 1px solid rgba(185,148,84,.48); pointer-events: none; }
+    .person img { width: 100%; height: 390px; object-fit: cover; object-position: center 35%; filter: saturate(.85); }
+    .person-label { margin: 25px 0 4px; color: var(--gold); font-size: 10px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; }
+    .person h3 { margin: 0; color: var(--wine); font: 500 43px/1.1 var(--serif); }
+    .person p:last-child { margin: 11px auto 0; max-width: 290px; color: var(--muted); font: 16px/1.45 var(--serif); }
+    .couple-quote { margin: 46px auto 0; color: var(--wine); font: italic 26px/1.4 var(--serif); text-align: center; }
+
+    .countdown { position: relative; overflow: hidden; background: #efe4d2; }
+    .countdown::before, .countdown::after { content: "✿"; position: absolute; color: rgba(185,148,84,.17); font: 180px var(--serif); }
+    .countdown::before { top: -32px; left: 3%; }.countdown::after { right: 3%; bottom: -55px; }
+    .countdown .section-heading { position: relative; z-index: 1; margin-bottom: 40px; }
+    .timer { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, minmax(90px, 150px)); justify-content: center; gap: 18px; }
+    .time-box { padding: 21px 12px 18px; border: 1px solid rgba(116,30,44,.22); background: rgba(255,253,248,.6); text-align: center; }
+    .time-box strong { display: block; color: var(--wine); font: 500 54px/1 var(--serif); }
+    .time-box span { display: block; margin-top: 9px; color: #82736d; font-size: 9px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+
+    .gallery { background: var(--cream); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .gallery-item { position: relative; padding: 0; overflow: hidden; border: 0; background: #e8d8cc; cursor: zoom-in; }
+    .gallery-item:nth-child(1), .gallery-item:nth-child(4) { grid-row: span 2; }
+    .gallery-item img { width: 100%; height: 100%; min-height: 190px; object-fit: cover; transition: transform .55s; }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-item:nth-child(1) img, .gallery-item:nth-child(4) img { min-height: 394px; }
+    .lightbox { position: fixed; z-index: 50; inset: 0; display: none; align-items: center; justify-content: center; padding: 28px; background: rgba(27,17,16,.9); }
+    .lightbox.is-open { display: flex; }
+    .lightbox img { max-width: min(100%, 1000px); max-height: 88vh; object-fit: contain; box-shadow: 0 24px 80px #0007; }
+    .lightbox-close { position: absolute; top: 20px; right: 24px; width: 48px; height: 48px; border: 1px solid #fff8; border-radius: 50%; background: transparent; color: white; font-size: 28px; cursor: pointer; }
+
+    .events { background: var(--paper); }
+    .event-list { display: grid; gap: 20px; }
+    .event-card { display: grid; grid-template-columns: minmax(230px, 37%) 1fr; overflow: hidden; background: var(--cream); border: 1px solid rgba(185,148,84,.32); box-shadow: 0 13px 35px rgba(78,43,32,.06); }
+    .event-card:nth-child(even) { grid-template-columns: 1fr minmax(230px, 37%); }
+    .event-card:nth-child(even) .event-image { order: 2; }
+    .event-image { min-height: 300px; width: 100%; height: 100%; object-fit: cover; }
+    .event-copy { padding: 33px clamp(24px, 5vw, 54px); align-self: center; }
+    .names {font-size: 14px !important;margin-top:-8px !important;}
+    .event-no { margin: 0 0 10px; color: var(--gold); font-size: 10px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; }
+    .event-copy h3 { margin: 0; color: var(--wine); font: 500 47px/1 var(--serif); }
+    .event-copy > p:not(.event-no) { margin: 12px 0 20px; color: var(--muted); font: 17px/1.48 var(--serif); }
+    .event-invite {color:#b99454 !important;}
+    .event-meta { display: grid; gap: 8px; margin: 10px 0; padding: 0; list-style: none; color: #594842; font-size: 12px; }
+    .event-meta li { display: flex; align-items: center; gap: 10px; }
+    .event-meta b { width: 18px; color: var(--gold); font-size: 16px; text-align: center; }
+    .event-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .text-link { padding: 10px 14px; border: 1px solid var(--line); border-radius: 99px; color: var(--wine); font-size: 10px; font-weight: 700; letter-spacing: .1em; text-decoration: none; text-transform: uppercase; transition: .2s; }
+    .text-link:hover { color: white; background: var(--wine); }
+
+    .rsvp { background: #f0e5d7; }
+    .rsvp-card { width: min(700px, 100%); margin: auto; padding: clamp(26px, 5vw, 52px); border: 1px solid rgba(185,148,84,.55); background: var(--paper); box-shadow: 0 20px 60px rgba(78,43,32,.08); }
+    .rsvp-card .section-heading { margin-bottom: 32px; }
+    .rsvp-card .section-heading h2 { font-size: clamp(40px, 5vw, 58px); }
+    .attending { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 24px; }
+    .attending label { position: relative; }
+    .attending input { position: absolute; opacity: 0; }
+    .attending span { display: block; padding: 13px 10px; border: 1px solid var(--line); border-radius: 3px; color: var(--wine); font: 17px var(--serif); text-align: center; cursor: pointer; }
+    .attending input:checked + span { border-color: var(--wine); background: var(--wine); color: white; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 17px; }
+    .field { display: grid; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { color: #76645f; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .field input, .field select { width: 100%; min-height: 47px; padding: 11px 13px; border: 1px solid rgba(116,30,44,.19); border-radius: 2px; outline: none; background: #fffefa; color: var(--ink); }
+    .field input:focus, .field select:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(185,148,84,.13); }
+    .submit-btn { width: 100%; margin-top: 23px; padding: 15px; border: 0; border-radius: 2px; color: white; background: var(--wine); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; cursor: pointer; transition: background .2s; }
+    .submit-btn:hover { background: var(--wine-dark); }
+    .form-message { min-height: 22px; margin: 14px 0 0; color: var(--wine); font: 17px var(--serif); text-align: center; }
+
+    .closing { padding: 88px 24px; color: #fff7ea; background: var(--wine); text-align: center; }
+    .closing .closing-quote { margin: 0 auto; font: italic 29px/1.35 var(--serif); }
+    .closing .closing-names { margin: 18px 0 12px; color: #f2d9a3; font: 400 68px/1.1 var(--script); }
+    .closing .closing-detail { margin: 5px 0; color: rgba(255,247,234,.78); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
+    .closing .divider { margin: 25px auto; color: #e8c98b; font: 24px var(--serif); }
+    footer { padding: 20px 24px; color: #76645f; background: #f5eee2; font-size: 10px; letter-spacing: .12em; text-align: center; text-transform: uppercase; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.is-visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } .reveal { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .floating-lantern-field { display: none; } .hero-lantern { animation: none; } }
+    @media (max-width: 760px) {
+      .nav { width: calc(100% - 36px); min-height: 64px; }
+      .menu-toggle { display: block; }
+      .nav-links { position: absolute; top: 63px; left: 0; right: 0; display: none; padding: 19px 24px 24px; border-bottom: 1px solid var(--line); background: var(--cream); flex-direction: column; align-items: stretch; gap: 0; }
+      .nav-links.is-open { display: flex; }
+      .nav-links a { padding: 13px 2px; }
+      .nav-links .nav-rsvp { padding: 13px 18px; text-align: center; }
+      .hero { min-height: 650px; align-items: start; }
+      .hero-art { width: 100%; object-position: center bottom; opacity: .95; }
+      .hero-lantern--inner-left, .hero-lantern--inner-right { display: none; }
+      .hero-lantern--left { left: 8%; }
+      .hero-lantern--right { right: 8%; }
+      .hero::before { background: linear-gradient(180deg, rgba(251,247,238,.97) 0%, rgba(251,247,238,.9) 35%, rgba(251,247,238,.25) 74%, rgba(251,247,238,.05) 100%); }
+      .hero-inner { width: calc(100% - 32px); padding: 64px 0 70px; }
+      .hero-copy { margin: auto; }
+      .ganesha { margin-bottom: 19px; font-size: 15px; }
+      .hero h1 { font-size: clamp(62px, 16vw, 90px); }
+      .hero-date { margin-top: 25px; font-size: 15px; }
+      .hero-place { font-size: 9px; }
+      .hero-ornament { right: 20px; bottom: 20px; }
+      .intro { padding: 48px 24px; }
+      .intro p { font-size: 22px; }
+      .section { padding: 75px 20px; }
+      .section-heading { margin-bottom: 38px; }
+      .couple-grid { gap: 17px; }
+      .person { padding: 9px 9px 23px; }
+      .person img { height: 290px; }
+      .person h3 { font-size: 34px; }
+      .person p:last-child { font-size: 14px; }
+      .timer { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+      .time-box { padding: 17px 5px 14px; }
+      .time-box strong { font-size: clamp(31px, 9vw, 45px); }
+      .time-box span { font-size: 8px; letter-spacing: .12em; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .gallery-item:nth-child(1) img, .gallery-item:nth-child(4) img { min-height: 300px; }
+      .gallery-item img { min-height: 145px; }
+      .event-card, .event-card:nth-child(even) { grid-template-columns: 1fr; }
+      .event-card:nth-child(even) .event-image { order: 0; }
+      .event-image { min-height: 250px; max-height: 300px; }
+      .event-copy { padding: 26px 25px 30px; }
+      .event-copy h3 { font-size: 42px; }
+      .form-grid { gap: 14px; }
+    }
+    @media (max-width: 460px) {
+      .brand { font-size: 23px; }
+      .couple-grid { grid-template-columns: 1fr; max-width: 340px; }
+      .person img { height: 360px; }
+      .couple-quote { font-size: 22px; }
+      .attending { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .closing .closing-names { font-size: 58px; }
+    }
+    .scratch-section { background: var(--cream); }
+    .scratch-card { position: relative; width: min(480px, 100%); aspect-ratio: 16 / 9; margin: 0 auto; overflow: hidden; border: 1px solid rgba(185,148,84,.6); border-radius: 32px; background: #fffaf0; box-shadow: 0 24px 60px -24px rgba(120,70,60,.28); isolation: isolate; }
+    .scratch-card::before { position: absolute; z-index: 0; inset: 0; border: 8px solid rgba(255,255,255,.38); border-radius: 32px; content: ""; pointer-events: none; }
+    .scratch-content { position: absolute; z-index: 1; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 18px 24px; text-align: center; }
+    .scratch-content .scratch-emoji { margin: 0 0 3px; font-size: 26px; }
+    .scratch-content .scratch-label { margin: 0; color: var(--gold); font-size: 9px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; }
+    .scratch-content .scratch-date { margin: 5px 0 0; color: var(--wine); font: 500 clamp(28px, 5vw, 42px)/1.1 var(--serif); }
+    .scratch-content .scratch-place { margin: 5px 0 0; color: var(--muted); font: 15px/1.2 var(--serif); }
+    .scratch-canvas { position: absolute; z-index: 3; inset: 0; width: 100%; height: 100%; border-radius: 32px; cursor: grab; touch-action: none; transition: opacity .05s ease, transform .05s ease; }
+    .scratch-canvas:active { cursor: grabbing; }
+    .scratch-card.is-revealed .scratch-canvas { opacity: 0; transform: scale(1.04); pointer-events: none; }
+    .scratch-hint { margin: 14px 0 0; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .18em; text-align: center; text-transform: uppercase; transition: opacity .35s ease; }
+    .scratch-card.is-revealed + .scratch-hint { opacity: 0; }
+    @keyframes scratch-shimmer { to { background-position: 200% center; } }
+    .celebration-petals { position: fixed; z-index: 45; inset: 0; overflow: hidden; pointer-events: none; opacity: 0; }
+    .celebration-petals.is-active { opacity: 1; }
+    .rose-petal { position: absolute; top: -12%; left: var(--petal-left); width: var(--petal-size); height: calc(var(--petal-size) * .72); border-radius: 70% 35% 65% 30%; background: linear-gradient(135deg, #fff1f1 5%, #e9a0a0 42%, #b94f5c 100%); box-shadow: inset 3px 2px 7px rgba(255,255,255,.5), 0 3px 8px rgba(120,50,60,.12); opacity: 0; transform: translate3d(0,-10vh,0) rotate(var(--petal-rotation)); animation: rose-petal-fall var(--petal-duration) linear 0s forwards; }
+    @keyframes rose-petal-fall {
+      0% { opacity: 0; transform: translate3d(0,-10vh,0) rotate(var(--petal-rotation)); }
+      5% { opacity: .95; }
+      100% { opacity: 0; transform: translate3d(var(--petal-drift),112vh,0) rotate(calc(var(--petal-rotation) + 520deg)); }
+    }
+    @media (prefers-reduced-motion: reduce) { .celebration-petals { display: none; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#home">Advitiya <span>&amp;</span> Rashi</a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <div class="nav-links">
+        <a href="#couple">The couple</a>
+        <a href="#moments">Moments</a>
+        <a href="#events">Celebrations</a>
+        <a class="nav-rsvp" href="#rsvp">RSVP</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <img class="hero-art" src="assets/background.jpeg" alt="A flower-filled wedding mandap with Lord Ganesha" fetchpriority="high">
+      <div class="hero-lantern hero-lantern--left" aria-hidden="true"><div class="hero-lantern__string"></div><div class="hero-lantern__body"></div><div class="hero-lantern__tassel"></div></div>
+      <div class="hero-lantern hero-lantern--inner-left" aria-hidden="true"><div class="hero-lantern__string"></div><div class="hero-lantern__body"></div><div class="hero-lantern__tassel"></div></div>
+      <div class="hero-lantern hero-lantern--right" aria-hidden="true"><div class="hero-lantern__string"></div><div class="hero-lantern__body"></div><div class="hero-lantern__tassel"></div></div>
+      <div class="hero-lantern hero-lantern--inner-right" aria-hidden="true"><div class="hero-lantern__string"></div><div class="hero-lantern__body"></div><div class="hero-lantern__tassel"></div></div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <img class="hero-cover-ganesha" src="assets/ganesha.png" alt="Lord Ganesha" fetchpriority="high">
+          <p class="ganesha">॥ श्री गणेशाय नमः ॥</p>
+          <p class="ganesha"> विघ्न हरण मंगल करण, श्री गणपति महाराज, <br> प्रथम निमंत्रण आपको, पूरण करियो काज।</p>
+          <p class="eyebrow">Together with our families</p>
+          <h1 id="hero-title"><span class="hero-initial">A</span>dvitiya<span class="hero-amp">&amp;</span>Rashi</h1>
+          <p class="hero-date">4 March 2027</p>
+          <p class="hero-place">Westwood Resort · Zirakpur</p>
+          <!-- <a class="hero-cta" href="#events">Celebrate with us <span aria-hidden="true">↓</span></a> -->
+        </div>
+      </div>
+      <span class="hero-ornament" aria-hidden="true">❦</span>
+    </section>
+
+    <section class="intro">
+      <p>With our families by our side, we invite you to share in the joy of our wedding celebrations.</p>
+      <span class="heart" aria-hidden="true">♥</span>
+    </section>
+
+    <!-- <section class="section couple-section" id="couple">
+      <div class="section-inner">
+        <header class="section-heading reveal">
+          <p class="eyebrow">Getting to know us</p>
+          <h2>Meet the couple</h2>
+          <p>Two paths, one lovely journey.</p>
+        </header>
+        <div class="couple-grid">
+          <article class="person reveal">
+            <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=900&q=85" alt="Advitiya celebrating with family" loading="lazy">
+            <p class="person-label">The groom</p>
+            <h3>Advitiya</h3>
+            <p>Celebrating with love and blessings from his family</p>
+          </article>
+          <article class="person reveal">
+            <img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=900&q=85" alt="Rashi in a joyful wedding moment" loading="lazy">
+            <p class="person-label">The bride</p>
+            <h3>Rashi</h3>
+            <p>Celebrating with love and blessings from her family</p>
+          </article>
+        </div>
+        <p class="couple-quote reveal">“The best stories are the ones we write together.”</p>
+      </div>
+    </section> -->
+
+     <section class="section scratch-section" aria-labelledby="scratch-title">
+      <div class="section-inner">
+        <header class="section-heading reveal">
+          <p class="eyebrow">A little surprise</p>
+          <h2 id="scratch-title">Save the date</h2>
+          <p>Scratch the golden card to uncover our special day.</p>
+        </header>
+        <div class="scratch-card reveal" id="scratch-card">
+          <div class="scratch-content">
+            <p class="scratch-emoji" aria-hidden="true">🎉</p>
+            <p class="scratch-label">Save the date</p>
+            <p class="scratch-date">4 March 2027</p>
+            <p class="scratch-place">Westwood Resort · Zirakpur</p>
+          </div>
+          <canvas class="scratch-canvas" id="scratch-canvas" aria-label="Scratch to reveal the wedding date"></canvas>
+        </div>
+        <p class="scratch-hint">Swipe across the card</p>
+      </div>
+    </section>
+
+    <section class="section countdown" aria-label="Countdown to the wedding">
+      <div class="section-inner">
+        <header class="section-heading reveal">
+          <p class="eyebrow">The countdown begins</p>
+          <h2>Until our forever</h2>
+          <p>We can't wait to celebrate with you.</p>
+        </header>
+        <div class="timer reveal" role="timer" aria-live="off">
+          <div class="time-box"><strong id="days">00</strong><span>Days</span></div>
+          <div class="time-box"><strong id="hours">00</strong><span>Hours</span></div>
+          <div class="time-box"><strong id="minutes">00</strong><span>Minutes</span></div>
+          <div class="time-box"><strong id="seconds">00</strong><span>Seconds</span></div>
+        </div>
+      </div>
+    </section>
+
+   
+
+    <!-- <section class="section gallery" id="moments">
+      <div class="section-inner">
+        <header class="section-heading reveal">
+          <p class="eyebrow">A few favorite frames</p>
+          <h2>Photo memories</h2>
+          <p>Little moments, kept close.</p>
+        </header>
+        <div class="gallery-grid">
+          <button class="gallery-item reveal" type="button" aria-label="View wedding photograph"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=85" alt="Wedding ceremony beneath flowers" loading="lazy"></button>
+          <button class="gallery-item reveal" type="button" aria-label="View wedding photograph"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=750&q=85" alt="Newlyweds celebrating together" loading="lazy"></button>
+          <button class="gallery-item reveal" type="button" aria-label="View wedding photograph"><img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=750&q=85" alt="Elegant wedding table setting" loading="lazy"></button>
+          <button class="gallery-item reveal" type="button" aria-label="View wedding photograph"><img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1000&q=85" alt="A warm, candlelit wedding reception" loading="lazy"></button>
+          <button class="gallery-item reveal" type="button" aria-label="View wedding photograph"><img src="https://images.unsplash.com/photo-1520857014576-2c4f4c972b57?auto=format&fit=crop&w=750&q=85" alt="A couple sharing a joyful moment" loading="lazy"></button>
+          <button class="gallery-item reveal" type="button" aria-label="View wedding photograph"><img src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=750&q=85" alt="Fresh flowers prepared for a celebration" loading="lazy"></button>
+        </div>
+      </div>
+    </section> -->
+
+    <section class="section events" id="events">
+      <div class="section-inner">
+        <header class="section-heading reveal">
+          <p class="eyebrow">The celebrations</p>
+          <h2>Wedding functions</h2>
+          <p>Join us for one joyful gathering after another.</p>
+        </header>
+        <div class="event-list">
+          <article class="event-card reveal">
+            <!-- <img class="event-image" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85" alt="Marigold-decorated wedding celebration" loading="lazy"> -->
+            <div class="event-copy"><p class="event-no">With the blessings of MAA DURGA <br> <br> and our revered parents</p><p class="names"> Late Smt. Kamla Devi & Late Sh. Jagiri Lal Sharma <br> Mrs. Meenu Sharma & Mr. Rakesh Chander Sharma</p><p class="event-invite">We invite you to join us for an evening of devotion, hymns and divine blessings.</p><h3>Kirtan</h3><ul class="event-meta"><li><b>▦</b> Monday, 1 March 2027</li><li><b>◷</b> 3 - 4:30 PM</li><li><b>⌖</b> 1043 Sector-7, Panchkula</li></ul><div class="event-actions"><a class="text-link" target="_blank" rel="noreferrer" href="https://maps.google.com/?q=The+Rose+Garden+Hall+Chennai">Get directions</a></div></div>
+          </article>
+          <article class="event-card reveal">
+            <!-- <img class="event-image" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=85" alt="Colorful mehndi celebration" loading="lazy"> -->
+            <div class="event-copy"><p class="event-no">Mrs. Savita Sharma & Mr. Subhash Chander Sharma</p><p>Cordially invite you to an evening filled with music, laughter and celebration!</p><h3>Shagun and Sangeet</h3><ul class="event-meta"><li><b>▦</b> Tuesday, 2 February 2027</li><li><b>◷</b> 6:00 PM Onwards</li><li><b>⌖</b> Shivalik Country Club, Saketri Road, Panchkula</li></ul><div class="event-actions"><a class="text-link" target="_blank" rel="noreferrer" href="https://maps.google.com/?q=Mylapore">Get directions</a></div></div>
+          </article>
+          <article class="event-card reveal">
+            <!-- <img class="event-image" src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=900&q=85" alt="Lights and flowers at an evening celebration" loading="lazy"> -->
+            <div class="event-copy"><p class="event-no">With the blessings of our revered parents</p><p class="names"> Late Smt. Kamla Devi & Late Sh. Jagiri Lal Sharma <br> Mrs. Meenu Sharma & Mr. Rakesh Chander Sharma</p><p>Invite you to celebrate a lifetime of love and togetherness.</p><h3>Wedding</h3><ul class="event-meta"><li><b>▦</b> Thursday, 4 March 2027</li><li><b>◷</b> 7:00 PM</li><li><b>⌖</b> Suryagarh Palace, Jaisalmer</li></ul><div class="event-actions"><a class="text-link" target="_blank" rel="noreferrer" href="https://maps.google.com/?q=Suryagarh+Palace+Jaisalmer">Get directions</a></div></div>
+          </article>
+          <article class="event-card reveal">
+            <!-- <img class="event-image" src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=85" alt="Wedding mandap decorated for the ceremony" loading="lazy"> -->
+            <div class="event-copy"><p class="event-no">Celebration · 04</p><h3>Wedding</h3><p>Our wedding ceremony, surrounded by family, flowers, and blessings.</p><ul class="event-meta"><li><b>▦</b> Thursday, 4 March 2027</li><li><b>◷</b> 7:00 PM</li><li><b>⌖</b> Suryagarh Palace, Jaisalmer</li></ul><div class="event-actions"><a class="text-link" target="_blank" rel="noreferrer" href="https://maps.google.com/?q=Suryagarh+Palace+Jaisalmer">Get directions</a></div></div>
+          </article>
+          <article class="event-card reveal">
+            <!-- <img class="event-image" src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=900&q=85" alt="Reception tables ready for the newlyweds" loading="lazy"> -->
+            <div class="event-copy"><p class="event-no">Celebration · 05</p><h3>Reception</h3><p>A festive evening to welcome the newlyweds and celebrate together.</p><ul class="event-meta"><li><b>▦</b> Thursday, 18 February 2027</li><li><b>◷</b> 7:00 PM</li><li><b>⌖</b> Suryagarh Palace, Jaisalmer</li></ul><div class="event-actions"><a class="text-link" target="_blank" rel="noreferrer" href="https://maps.google.com/?q=Suryagarh+Palace+Jaisalmer">Get directions</a></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section rsvp" id="rsvp">
+      <div class="section-inner">
+        <div class="rsvp-card reveal">
+          <header class="section-heading">
+            <p class="eyebrow">Kindly respond</p>
+            <h2>Will you join us?</h2>
+            <p>Let us know if we can save you a seat.</p>
+          </header>
+          <form id="rsvp-form">
+            <div class="attending" role="radiogroup" aria-label="Will you attend?">
+              <label><input type="radio" name="attending" value="yes" checked><span>Joyfully, we'll be there</span></label>
+              <label><input type="radio" name="attending" value="no"><span>We can't make it</span></label>
+            </div>
+            <div class="form-grid">
+              <div class="field full"><label for="guest-name">Your name *</label><input id="guest-name" name="name" autocomplete="name" required placeholder="Name"></div>
+              <div class="field"><label for="guest-count">Number of guests *</label><select id="guest-count" name="guests" required><option value="1">1 guest</option><option value="2">2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option><option value="6">6 guests</option></select></div>
+              <div class="field"><label for="guest-phone">Mobile number</label><input id="guest-phone" name="phone" type="tel" autocomplete="tel" placeholder="Optional"></div>
+              <div class="field full"><label for="guest-events">Which celebrations?</label><select id="guest-events" name="events"><option>All celebrations</option><option>Haldi</option><option>Mehndi</option><option>Sangeet</option><option>Wedding</option><option>Reception</option></select></div>
+            </div>
+            <button class="submit-btn" type="submit">Send your RSVP</button>
+            <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <p class="closing-quote">“Two hearts, one beautiful journey.”</p>
+      <p class="closing-names">Advitiya &amp; Rashi</p>
+      <div class="divider" aria-hidden="true">❦ &nbsp; ✿ &nbsp; ❦</div>
+      <p class="closing-detail">Thank you for celebrating with us</p>
+      <p class="closing-detail">4 March 2027 · Jaisalmer</p>
+    </section>
+  </main>
+  <footer>With love, Advitiya &amp; Rashi · 2027</footer>
+
+  <div class="floating-lantern-field" aria-hidden="true">
+    <div class="floating-lantern" style="--left:9%;--size:clamp(48px,7vw,92px);--duration:22s;--delay:-8s;--mid-drift:-30px;--drift:-68px;--twist:-8deg"><img class="floating-lantern__art" src="assets/lamp.svg" alt=""></div>
+    <div class="floating-lantern" style="--left:34%;--size:clamp(42px,6vw,78px);--duration:18s;--delay:-14s;--mid-drift:28px;--drift:56px;--twist:7deg"><img class="floating-lantern__art" src="assets/lamp.svg" alt=""></div>
+    <div class="floating-lantern" style="--left:57%;--size:clamp(50px,8vw,104px);--duration:25s;--delay:-19s;--mid-drift:-34px;--drift:-54px;--twist:-6deg"><img class="floating-lantern__art" src="assets/lamp.svg" alt=""></div>
+    <div class="floating-lantern" style="--left:78%;--size:clamp(44px,6.5vw,86px);--duration:20s;--delay:-5s;--mid-drift:32px;--drift:72px;--twist:8deg"><img class="floating-lantern__art" src="assets/lamp.svg" alt=""></div>
+    <div class="floating-lantern" style="--left:91%;--size:clamp(38px,5vw,66px);--duration:16s;--delay:-11s;--mid-drift:-24px;--drift:-48px;--twist:-9deg"><img class="floating-lantern__art" src="assets/lamp.svg" alt=""></div>
+  </div>
+
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button class="lightbox-close" type="button" aria-label="Close photo">×</button>
+    <img src="" alt="">
+  </div>
+
+  <div class="celebration-petals" id="celebration-petals" aria-hidden="true">
+    <span class="rose-petal" style="--petal-left:3%;--petal-size:18px;--petal-duration:3.8s;--petal-delay:.05s;--petal-drift:-50px;--petal-drift-mid:35px;--petal-rotation:18deg"></span>
+    <span class="rose-petal" style="--petal-left:8%;--petal-size:12px;--petal-duration:4.2s;--petal-delay:.35s;--petal-drift:65px;--petal-drift-mid:-25px;--petal-rotation:-35deg"></span>
+    <span class="rose-petal" style="--petal-left:13%;--petal-size:21px;--petal-duration:3.5s;--petal-delay:.1s;--petal-drift:-35px;--petal-drift-mid:55px;--petal-rotation:42deg"></span>
+    <span class="rose-petal" style="--petal-left:19%;--petal-size:14px;--petal-duration:4.6s;--petal-delay:.55s;--petal-drift:48px;--petal-drift-mid:-40px;--petal-rotation:-12deg"></span>
+    <span class="rose-petal" style="--petal-left:25%;--petal-size:20px;--petal-duration:4s;--petal-delay:.2s;--petal-drift:-72px;--petal-drift-mid:28px;--petal-rotation:55deg"></span>
+    <span class="rose-petal" style="--petal-left:31%;--petal-size:13px;--petal-duration:3.7s;--petal-delay:.7s;--petal-drift:38px;--petal-drift-mid:-18px;--petal-rotation:-48deg"></span>
+    <span class="rose-petal" style="--petal-left:38%;--petal-size:17px;--petal-duration:4.4s;--petal-delay:.3s;--petal-drift:-42px;--petal-drift-mid:62px;--petal-rotation:26deg"></span>
+    <span class="rose-petal" style="--petal-left:44%;--petal-size:11px;--petal-duration:3.6s;--petal-delay:.8s;--petal-drift:58px;--petal-drift-mid:-38px;--petal-rotation:-21deg"></span>
+    <span class="rose-petal" style="--petal-left:50%;--petal-size:22px;--petal-duration:4.8s;--petal-delay:.15s;--petal-drift:-28px;--petal-drift-mid:45px;--petal-rotation:68deg"></span>
+    <span class="rose-petal" style="--petal-left:56%;--petal-size:14px;--petal-duration:4s;--petal-delay:.6s;--petal-drift:70px;--petal-drift-mid:-55px;--petal-rotation:-58deg"></span>
+    <span class="rose-petal" style="--petal-left:62%;--petal-size:19px;--petal-duration:4.3s;--petal-delay:.25s;--petal-drift:-65px;--petal-drift-mid:32px;--petal-rotation:33deg"></span>
+    <span class="rose-petal" style="--petal-left:68%;--petal-size:12px;--petal-duration:3.5s;--petal-delay:.75s;--petal-drift:44px;--petal-drift-mid:-30px;--petal-rotation:-31deg"></span>
+    <span class="rose-petal" style="--petal-left:74%;--petal-size:17px;--petal-duration:4.5s;--petal-delay:.4s;--petal-drift:-48px;--petal-drift-mid:68px;--petal-rotation:47deg"></span>
+    <span class="rose-petal" style="--petal-left:79%;--petal-size:13px;--petal-duration:4.1s;--petal-delay:.85s;--petal-drift:62px;--petal-drift-mid:-42px;--petal-rotation:-44deg"></span>
+    <span class="rose-petal" style="--petal-left:84%;--petal-size:21px;--petal-duration:3.9s;--petal-delay:.18s;--petal-drift:-70px;--petal-drift-mid:25px;--petal-rotation:39deg"></span>
+    <span class="rose-petal" style="--petal-left:89%;--petal-size:15px;--petal-duration:4.4s;--petal-delay:.65s;--petal-drift:52px;--petal-drift-mid:-60px;--petal-rotation:-20deg"></span>
+    <span class="rose-petal" style="--petal-left:94%;--petal-size:18px;--petal-duration:3.7s;--petal-delay:.45s;--petal-drift:-38px;--petal-drift-mid:48px;--petal-rotation:61deg"></span>
+  </div>
+
+  <script>
+    const weddingDate = new Date('2027-03-04T19:00:00+05:30').getTime();
+    const pad = (value) => String(value).padStart(2, '0');
+    let countdownTimer = null;
+
+    ['days', 'hours', 'minutes', 'seconds'].forEach((id) => {
+      document.querySelector(`#${id}`).textContent = '00';
+    });
+
+    function updateCountdown() {
+      const remaining = Math.max(0, weddingDate - Date.now());
+      document.querySelector('#days').textContent = pad(Math.floor(remaining / 86400000));
+      document.querySelector('#hours').textContent = pad(Math.floor((remaining % 86400000) / 3600000));
+      document.querySelector('#minutes').textContent = pad(Math.floor((remaining % 3600000) / 60000));
+      document.querySelector('#seconds').textContent = pad(Math.floor((remaining % 60000) / 1000));
+    }
+
+    function startCountdown() {
+      if (countdownTimer) return;
+      updateCountdown();
+      countdownTimer = window.setInterval(updateCountdown, 1000);
+    }
+
+    const menuButton = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    menuButton.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('is-open');
+      menuButton.setAttribute('aria-expanded', String(open));
+      menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+      menuButton.textContent = open ? '×' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+      navLinks.classList.remove('is-open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.setAttribute('aria-label', 'Open navigation');
+      menuButton.textContent = '☰';
+    }));
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((item) => observer.observe(item));
+
+    const lightbox = document.querySelector('.lightbox');
+    const lightboxImage = lightbox.querySelector('img');
+    function closeLightbox() {
+      lightbox.classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+    document.querySelectorAll('.gallery-item').forEach((button) => button.addEventListener('click', () => {
+      const image = button.querySelector('img');
+      lightboxImage.src = image.src;
+      lightboxImage.alt = image.alt;
+      lightbox.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+      lightbox.querySelector('button').focus();
+    }));
+    lightbox.querySelector('button').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (event) => { if (event.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeLightbox(); });
+
+    document.querySelector('#rsvp-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const name = new FormData(form).get('name').trim();
+      const attending = new FormData(form).get('attending') === 'yes';
+      document.querySelector('#form-message').textContent = attending
+        ? `Thank you, ${name} — your response is noted. We look forward to celebrating with you!`
+        : `Thank you for letting us know, ${name}. You'll be with us in spirit.`;
+      form.querySelector('.submit-btn').textContent = 'Response received';
+    });
+
+    const scratchCard = document.querySelector('#scratch-card');
+    const scratchCanvas = document.querySelector('#scratch-canvas');
+    const scratchContext = scratchCanvas.getContext('2d', { willReadFrequently: true });
+    let scratching = false;
+    let scratchSize = 0;
+    let scratchedDistance = 0;
+    let lastScratchPoint = null;
+    let celebrationTimer = null;
+
+    function paintScratchCanvas() {
+      if (!scratchCard || !scratchCanvas) return;
+      const rect = scratchCard.getBoundingClientRect();
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      scratchCanvas.width = Math.round(rect.width * ratio);
+      scratchCanvas.height = Math.round(rect.height * ratio);
+      scratchCanvas.style.width = '100%';
+      scratchCanvas.style.height = '100%';
+      scratchContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+      const gradient = scratchContext.createLinearGradient(0, 0, rect.width, rect.height);
+      gradient.addColorStop(0, '#c99a43');
+      gradient.addColorStop(.18, '#f2d58a');
+      gradient.addColorStop(.38, '#bd8a37');
+      gradient.addColorStop(.58, '#f7e6ad');
+      gradient.addColorStop(.78, '#b47b31');
+      gradient.addColorStop(1, '#dfbc66');
+      scratchContext.globalCompositeOperation = 'source-over';
+      scratchContext.fillStyle = gradient;
+      scratchContext.fillRect(0, 0, rect.width, rect.height);
+
+      scratchContext.fillStyle = 'rgba(255,248,210,.28)';
+      for (let i = 0; i < 220; i++) {
+        const x = (i * 73) % rect.width;
+        const y = (i * 47) % rect.height;
+        scratchContext.fillRect(x, y, 1 + (i % 3), 1 + (i % 2));
+      }
+
+      scratchContext.fillStyle = 'rgba(116,30,44,.42)';
+      scratchContext.font = '700 10px sans-serif';
+      scratchContext.textAlign = 'center';
+      scratchContext.letterSpacing = '3px';
+      scratchContext.fillText('SCRATCH TO REVEAL', rect.width / 2, rect.height / 2 + 4);
+      scratchSize = rect.width;
+    }
+
+    function scratchAt(event) {
+      if (!scratchCanvas) return;
+      const rect = scratchCanvas.getBoundingClientRect();
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      const point = event.touches ? event.touches[0] : event;
+      const x = (point.clientX - rect.left) * ratio;
+      const y = (point.clientY - rect.top) * ratio;
+      const radius = Math.max(22, Math.min(rect.width, rect.height) * .07) * ratio;
+      scratchContext.save();
+      scratchContext.setTransform(1, 0, 0, 1, 0, 0);
+      scratchContext.globalCompositeOperation = 'destination-out';
+      scratchContext.beginPath();
+      scratchContext.arc(x, y, radius, 0, Math.PI * 2);
+      scratchContext.fill();
+      scratchContext.restore();
+      checkScratchReveal();
+    }
+
+    function checkScratchReveal() {
+      if (!scratchCard.classList.contains('is-revealed')) {
+        const pixels = scratchContext.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
+        let clear = 0;
+        const step = 32;
+        for (let i = 3; i < pixels.length; i += step) {
+          if (pixels[i] === 0) clear++;
+        }
+        const total = pixels.length / step;
+        if (clear / total > .22) revealScratchCard();
+      }
+    }
+
+    function revealScratchCard() {
+      if (!scratchCard || scratchCard.classList.contains('is-revealed')) return;
+      scratchCard.classList.add('is-revealed');
+      startCountdown();
+      scratchCanvas.style.opacity = '0';
+      scratchCanvas.style.transition = 'none';
+      scratchCanvas.style.pointerEvents = 'none';
+
+      const petals = document.querySelector('#celebration-petals');
+      if (!petals) return;
+      const basePetals = [...petals.children];
+      petals.replaceChildren(...[...basePetals, ...basePetals, ...basePetals, ...basePetals].map((petal, index) => {
+        const clone = petal.cloneNode(true);
+        const randomLeft = Math.random() * 100;
+        const randomTop = -18 + Math.random() * 38;
+        const randomSize = 11 + Math.random() * 16;
+        const randomDrift = -90 + Math.random() * 180;
+        const randomMidDrift = -65 + Math.random() * 130;
+        const randomRotation = -90 + Math.random() * 180;
+
+        clone.style.setProperty('--petal-left', `${randomLeft}%`);
+        clone.style.top = `${randomTop}vh`;
+        clone.style.setProperty('--petal-size', `${randomSize}px`);
+        clone.style.setProperty('--petal-drift', `${randomDrift}px`);
+        clone.style.setProperty('--petal-drift-mid', `${randomMidDrift}px`);
+        clone.style.setProperty('--petal-rotation', `${randomRotation}deg`);
+        clone.style.animationDuration = `${2.3 + Math.random() * 1.7}s`;
+        clone.style.animationDelay = '0s';
+        clone.style.opacity = '0';
+        return clone;
+      }));
+      petals.classList.remove('is-active');
+      void petals.offsetWidth;
+      petals.classList.add('is-active');
+      if (celebrationTimer) window.clearTimeout(celebrationTimer);
+      celebrationTimer = window.setTimeout(() => petals.classList.remove('is-active'), 5500);
+    }
+
+    scratchCanvas.addEventListener('pointerdown', (event) => {
+      scratching = true;
+      event.preventDefault();
+      scratchedDistance = 0;
+      const rect = scratchCanvas.getBoundingClientRect();
+      lastScratchPoint = { x: event.clientX - rect.left, y: event.clientY - rect.top };
+      try { scratchCanvas.setPointerCapture(event.pointerId); } catch (_) {}
+      scratchAt(event);
+    });
+    scratchCanvas.addEventListener('pointermove', (event) => {
+      if (!scratching) return;
+      scratchAt(event);
+      const rect = scratchCanvas.getBoundingClientRect();
+      const point = { x: event.clientX - rect.left, y: event.clientY - rect.top };
+      if (lastScratchPoint) scratchedDistance += Math.hypot(point.x - lastScratchPoint.x, point.y - lastScratchPoint.y);
+      lastScratchPoint = point;
+      if (scratchedDistance >= rect.width * .65) revealScratchCard();
+    });
+    scratchCanvas.addEventListener('pointerup', () => { scratching = false; lastScratchPoint = null; });
+    scratchCanvas.addEventListener('pointercancel', () => { scratching = false; lastScratchPoint = null; });
+
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(() => paintScratchCanvas()).observe(scratchCard);
+    } else {
+      window.addEventListener('resize', paintScratchCanvas);
+    }
+    paintScratchCanvas();
+  </script>
+</body>
+</html>
