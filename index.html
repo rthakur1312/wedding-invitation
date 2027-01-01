@@ -121,17 +121,32 @@
 
     .events { background: var(--paper); }
     .event-list { display: grid; gap: 20px; }
-    .event-card { display: grid; grid-template-columns: minmax(230px, 37%) 1fr; overflow: hidden; background: var(--cream); border: 1px solid rgba(185,148,84,.32); box-shadow: 0 13px 35px rgba(78,43,32,.06); }
-    .event-card:nth-child(even) { grid-template-columns: 1fr minmax(230px, 37%); }
-    .event-card:nth-child(even) .event-image { order: 2; }
+    .event-card { overflow: hidden; background: var(--cream); border: 1px solid rgba(185,148,84,.32); box-shadow: 0 13px 35px rgba(78,43,32,.06); }
+    .event-summary { display: flex; min-height: 94px; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 28px; cursor: pointer; list-style: none; }
+    .event-summary::-webkit-details-marker { display: none; }
+    .event-summary::marker { content: ""; }
+    .event-summary-copy { display: grid; gap: 5px; }
+    .event-summary h3 { margin: 0; color: var(--wine); font: 500 clamp(27px, 4vw, 38px)/1 var(--serif); }
+    .event-summary-date { color: var(--muted); font: 16px/1.3 var(--serif); }
+    .event-toggle { display: grid; width: 38px; height: 38px; flex: 0 0 38px; place-items: center; border: 1px solid rgba(185,148,84,.5); border-radius: 50%; color: var(--wine); font: 18px/1 var(--sans); transition: transform .25s, background .25s, color .25s; }
+    .event-card[open] .event-toggle { transform: rotate(180deg); color: white; background: var(--wine); }
+    .event-summary:hover .event-toggle, .event-summary:focus-visible .event-toggle { background: var(--wine); color: white; }
+    .event-summary:focus-visible { outline: 2px solid var(--gold); outline-offset: -3px; }
+    .event-details { border-top: 1px solid rgba(185,148,84,.25); animation: event-details-in .25s ease both; }
+    @keyframes event-details-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
     .event-image { min-height: 300px; width: 100%; height: 100%; object-fit: cover; }
     .event-copy { padding: 33px clamp(24px, 5vw, 54px); align-self: center; }
-    .names {font-size: 14px !important;margin-top:-8px !important;}
+    .names { margin: 8px 0 16px !important; color: #6f5a54; font: 500 15px/1.55 var(--serif) !important; }
+    .event-family { margin: 0 0 8px !important; color: #77645d; font: 500 15px/1.5 var(--serif) !important; }
+    .event-invite { color: #9a7040 !important; font-size: 18px !important; font-style: italic; line-height: 1.45 !important; }
+    .event-couple { display: flex; flex-direction: column; align-items: center; gap: 2px; margin: 18px 0 22px; color: var(--wine); font: 400 38px/1.05 var(--script); text-align: center; }
+    .event-couple-name { display: block; font-family: cursive; }
+    .event-couple-connector { color: var(--gold); font: italic 15px/1.2 var(--serif); }
+    .event-couple-note { color: var(--muted); font: italic 15px/1.4 var(--serif); }
     .event-no { margin: 0 0 10px; color: var(--gold); font-size: 10px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; }
     .event-copy h3 { margin: 0; color: var(--wine); font: 500 47px/1 var(--serif); }
     .event-copy > p:not(.event-no) { margin: 12px 0 20px; color: var(--muted); font: 17px/1.48 var(--serif); }
-    .event-invite {color:#b99454 !important;}
-    .event-meta { display: grid; gap: 8px; margin: 10px 0; padding: 0; list-style: none; color: #594842; font-size: 12px; }
+    .event-meta { display: grid; gap: 9px; margin: 16px 0; padding: 0; list-style: none; color: #594842; font-size: 13px; }
     .event-meta li { display: flex; align-items: center; gap: 10px; }
     .event-meta b { width: 18px; color: var(--gold); font-size: 16px; text-align: center; }
     .event-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
@@ -153,13 +168,24 @@
     .field label { color: #76645f; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
     .field input, .field select { width: 100%; min-height: 47px; padding: 11px 13px; border: 1px solid rgba(116,30,44,.19); border-radius: 2px; outline: none; background: #fffefa; color: var(--ink); }
     .field input:focus, .field select:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(185,148,84,.13); }
+    .celebration-field { grid-column: 1 / -1; margin: 0; padding: 0; border: 0; }
+    .celebration-field legend { margin-bottom: 9px; color: #76645f; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .celebration-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    .celebration-option { position: relative; cursor: pointer; }
+    .celebration-option--all { display: block; margin-bottom: 9px; }
+    .celebration-option input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .celebration-option span { display: flex; min-height: 44px; align-items: center; justify-content: flex-start; gap: 7px; padding: 8px 10px; border: 1px solid rgba(116,30,44,.19); border-radius: 3px; background: #fffefa; color: #594842; font: 15px/1.2 var(--serif); text-align: left; transition: .2s; }
+    .celebration-option span::before { content: ""; width: 13px; height: 13px; flex: 0 0 13px; border: 1px solid rgba(116,30,44,.36); border-radius: 3px; background: white; }
+    .celebration-option input:checked + span { border-color: var(--wine); background: #fbf2e8; color: var(--wine); }
+    .celebration-option input:checked + span::before { border-color: var(--wine); background: var(--wine); box-shadow: inset 0 0 0 3px #fffefa; }
+    .celebration-option input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
     .submit-btn { width: 100%; margin-top: 23px; padding: 15px; border: 0; border-radius: 2px; color: white; background: var(--wine); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; cursor: pointer; transition: background .2s; }
     .submit-btn:hover { background: var(--wine-dark); }
     .form-message { min-height: 22px; margin: 14px 0 0; color: var(--wine); font: 17px var(--serif); text-align: center; }
 
     .closing { padding: 88px 24px; color: #fff7ea; background: var(--wine); text-align: center; }
     .closing .closing-quote { margin: 0 auto; font: italic 29px/1.35 var(--serif); }
-    .closing .closing-names { margin: 18px 0 12px; color: #f2d9a3; font: 400 68px/1.1 var(--script); }
+    .closing .closing-names { margin: 18px 0 12px; color: #f2d9a3; font: 400 68px/1.1 var(--script); font-family: cursive; }
     .closing .closing-detail { margin: 5px 0; color: rgba(255,247,234,.78); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
     .closing .divider { margin: 25px auto; color: #e8c98b; font: 24px var(--serif); }
     footer { padding: 20px 24px; color: #76645f; background: #f5eee2; font-size: 10px; letter-spacing: .12em; text-align: center; text-transform: uppercase; }
@@ -203,10 +229,9 @@
       .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
       .gallery-item:nth-child(1) img, .gallery-item:nth-child(4) img { min-height: 300px; }
       .gallery-item img { min-height: 145px; }
-      .event-card, .event-card:nth-child(even) { grid-template-columns: 1fr; }
-      .event-card:nth-child(even) .event-image { order: 0; }
-      .event-image { min-height: 250px; max-height: 300px; }
-      .event-copy { padding: 26px 25px 30px; }
+      .event-summary { min-height: 82px; gap: 12px; padding: 17px 18px; }
+      .event-summary-date { font-size: 15px; }
+      .event-copy { padding: 24px 20px 28px; }
       .event-copy h3 { font-size: 42px; }
       .form-grid { gap: 14px; }
     }
@@ -218,7 +243,9 @@
       .attending { grid-template-columns: 1fr; }
       .form-grid { grid-template-columns: 1fr; }
       .field.full { grid-column: auto; }
-      .closing .closing-names { font-size: 58px; }
+      .celebration-field { grid-column: auto; }
+      .celebration-options { grid-template-columns: 1fr; }
+      .closing .closing-names { font-size: 42px; }
     }
     .scratch-section { background: var(--cream); }
     .scratch-card { position: relative; width: min(480px, 100%); aspect-ratio: 16 / 9; margin: 0 auto; overflow: hidden; border: 1px solid rgba(185,148,84,.6); border-radius: 32px; background: #fffaf0; box-shadow: 0 24px 60px -24px rgba(120,70,60,.28); isolation: isolate; }
@@ -271,7 +298,7 @@
           <img class="hero-cover-ganesha" src="assets/ganesha.png" alt="Lord Ganesha" fetchpriority="high">
           <p class="ganesha">॥ श्री गणेशाय नमः ॥</p>
           <p class="ganesha"> विघ्न हरण मंगल करण, श्री गणपति महाराज, <br> प्रथम निमंत्रण आपको, पूरण करियो काज।</p>
-          <p class="eyebrow">Together with our families</p>
+          <!-- <p class="eyebrow">Together with our families</p> -->
           <h1 id="hero-title"><span class="hero-initial">A</span>dvitiya<span class="hero-amp">&amp;</span>Rashi</h1>
           <p class="hero-date">4 March 2027</p>
           <p class="hero-place">Westwood Resort · Zirakpur</p>
@@ -282,7 +309,8 @@
     </section>
 
     <section class="intro">
-      <p>With our families by our side, we invite you to share in the joy of our wedding celebrations.</p>
+      <p>With the blessings of our elders, we warmly invite you to share in the joy of this auspicious wedding celebration.
+</p>
       <span class="heart" aria-hidden="true">♥</span>
     </section>
 
@@ -316,7 +344,7 @@
         <header class="section-heading reveal">
           <p class="eyebrow">A little surprise</p>
           <h2 id="scratch-title">Save the date</h2>
-          <p>Scratch the golden card to uncover our special day.</p>
+          <p>Scratch the golden card</p>
         </header>
         <div class="scratch-card reveal" id="scratch-card">
           <div class="scratch-content">
@@ -335,7 +363,7 @@
       <div class="section-inner">
         <header class="section-heading reveal">
           <p class="eyebrow">The countdown begins</p>
-          <h2>Until our forever</h2>
+          <h2>Until the Baraat</h2>
           <p>We can't wait to celebrate with you.</p>
         </header>
         <div class="timer reveal" role="timer" aria-live="off">
@@ -372,29 +400,21 @@
         <header class="section-heading reveal">
           <p class="eyebrow">The celebrations</p>
           <h2>Wedding functions</h2>
-          <p>Join us for one joyful gathering after another.</p>
+          <p>Tap each one to open</p>
         </header>
         <div class="event-list">
-          <article class="event-card reveal">
-            <!-- <img class="event-image" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85" alt="Marigold-decorated wedding celebration" loading="lazy"> -->
-            <div class="event-copy"><p class="event-no">With the blessings of MAA DURGA <br> <br> and our revered parents</p><p class="names"> Late Smt. Kamla Devi & Late Sh. Jagiri Lal Sharma <br> Mrs. Meenu Sharma & Mr. Rakesh Chander Sharma</p><p class="event-invite">We invite you to join us for an evening of devotion, hymns and divine blessings.</p><h3>Kirtan</h3><ul class="event-meta"><li><b>▦</b> Monday, 1 March 2027</li><li><b>◷</b> 3 - 4:30 PM</li><li><b>⌖</b> 1043 Sector-7, Panchkula</li></ul><div class="event-actions"><a class="text-link" target="_blank" rel="noreferrer" href="https://maps.google.com/?q=The+Rose+Garden+Hall+Chennai">Get directions</a></div></div>
-          </article>
-          <article class="event-card reveal">
-            <!-- <img class="event-image" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=85" alt="Colorful mehndi celebration" loading="lazy"> -->
-            <div class="event-copy"><p class="event-no">Mrs. Savita Sharma & Mr. Subhash Chander Sharma</p><p>Cordially invite you to an evening filled with music, laughter and celebration!</p><h3>Shagun and Sangeet</h3><ul class="event-meta"><li><b>▦</b> Tuesday, 2 February 2027</li><li><b>◷</b> 6:00 PM Onwards</li><li><b>⌖</b> Shivalik Country Club, Saketri Road, Panchkula</li></ul><div class="event-actions"><a class="text-link" target="_blank" rel="noreferrer" href="https://maps.google.com/?q=Mylapore">Get directions</a></div></div>
-          </article>
-          <article class="event-card reveal">
-            <!-- <img class="event-image" src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=900&q=85" alt="Lights and flowers at an evening celebration" loading="lazy"> -->
-            <div class="event-copy"><p class="event-no">With the blessings of our revered parents</p><p class="names"> Late Smt. Kamla Devi & Late Sh. Jagiri Lal Sharma <br> Mrs. Meenu Sharma & Mr. Rakesh Chander Sharma</p><p>Invite you to celebrate a lifetime of love and togetherness.</p><h3>Wedding</h3><ul class="event-meta"><li><b>▦</b> Thursday, 4 March 2027</li><li><b>◷</b> 7:00 PM</li><li><b>⌖</b> Suryagarh Palace, Jaisalmer</li></ul><div class="event-actions"><a class="text-link" target="_blank" rel="noreferrer" href="https://maps.google.com/?q=Suryagarh+Palace+Jaisalmer">Get directions</a></div></div>
-          </article>
-          <article class="event-card reveal">
-            <!-- <img class="event-image" src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=85" alt="Wedding mandap decorated for the ceremony" loading="lazy"> -->
-            <div class="event-copy"><p class="event-no">Celebration · 04</p><h3>Wedding</h3><p>Our wedding ceremony, surrounded by family, flowers, and blessings.</p><ul class="event-meta"><li><b>▦</b> Thursday, 4 March 2027</li><li><b>◷</b> 7:00 PM</li><li><b>⌖</b> Suryagarh Palace, Jaisalmer</li></ul><div class="event-actions"><a class="text-link" target="_blank" rel="noreferrer" href="https://maps.google.com/?q=Suryagarh+Palace+Jaisalmer">Get directions</a></div></div>
-          </article>
-          <article class="event-card reveal">
-            <!-- <img class="event-image" src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=900&q=85" alt="Reception tables ready for the newlyweds" loading="lazy"> -->
-            <div class="event-copy"><p class="event-no">Celebration · 05</p><h3>Reception</h3><p>A festive evening to welcome the newlyweds and celebrate together.</p><ul class="event-meta"><li><b>▦</b> Thursday, 18 February 2027</li><li><b>◷</b> 7:00 PM</li><li><b>⌖</b> Suryagarh Palace, Jaisalmer</li></ul><div class="event-actions"><a class="text-link" target="_blank" rel="noreferrer" href="https://maps.google.com/?q=Suryagarh+Palace+Jaisalmer">Get directions</a></div></div>
-          </article>
+          <details class="event-card reveal">
+            <summary class="event-summary"><span class="event-summary-copy"><h3>Kirtan</h3><span class="event-summary-date">Monday, 1st March</span></span><span class="event-toggle" aria-hidden="true">↓</span></summary>
+            <div class="event-details"><div class="event-copy"><p class="event-no">With the blessings of MAA DURGA &amp; our revered parents</p><p class="names">Late Smt. Kamla Devi &amp; Late Sh. Jagiri Lal Sharma<br>Mrs. Meenu Sharma &amp; Mr. Rakesh Chander Sharma</p><p class="event-invite">Warmly invite you as we commence the wedding celebrations of our son</p><div class="event-couple"><span class="event-couple-name">Advitiya</span><span class="event-couple-connector">with</span><span class="event-couple-name">Rashi</span></div><ul class="event-meta"><li><b>◷</b> 3:00 to 4:30 PM</li><li><b>⌖</b> 1043 Sector-7, Panchkula</li></ul><div class="event-actions"><a class="text-link" target="_blank" rel="noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=30.709776861461485%2C76.84533227116451">Get directions</a></div></div></div>
+          </details>
+          <details class="event-card reveal">
+            <summary class="event-summary"><span class="event-summary-copy"><h3>Shagun &amp; Sangeet</h3><span class="event-summary-date">Tuesday, 2nd March</span></span><span class="event-toggle" aria-hidden="true">↓</span></summary>
+            <div class="event-details"><div class="event-copy"><p class="event-family">Mrs. Savita Sharma &amp; Mr. Subhash Chander Sharma</p><p class="event-invite">Cordially invite you to the Shagun and Sangeet ceremony of their beloved nephew</p><div class="event-couple"><span class="event-couple-name">Advitiya</span><span style="margin-top: 8px;" class="event-couple-note">S/o Meenu &amp; Rakesh</span><span class="event-couple-connector">With</span><span class="event-couple-name">Rashi</span><span class="event-couple-note">D/o Mrs. Supriya &amp; Mr. Ravinder Pal Singh</span></div><ul class="event-meta"><li><b>◷</b> 6:00 PM onwards</li><li><b>⌖</b> Shivalik Country Club, Saketri Road, Panchkula</li></ul><div class="event-actions"><a class="text-link" target="_blank" rel="noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=30.73875113795388%2C76.85341878465806">Get directions</a></div><p style="margin-top:10px !important;" class="event-family">With love &amp; compliments</p><p class="names">Aarti Ashish, Aditi Tapan, Shruti Aman<br>Aarav, Vivaan, Atharv, Aarya, Ira</p></div></div>
+          </details>
+          <details class="event-card reveal">
+            <summary class="event-summary"><span class="event-summary-copy"><h3>Wedding</h3><span class="event-summary-date">Thursday, 4th March</span></span><span class="event-toggle" aria-hidden="true">↓</span></summary>
+            <div class="event-details"><div class="event-copy"><p class="event-invite">With blessings of our revered parents</p><p class="names">Late Smt. Kamla Devi &amp; Late Sh. Jagiri Lal Sharma<br>Mrs. Meenu Sharma &amp; Mr. Rakesh Chander Sharma</p><p class="event-invite">Request your gracious presence at the wedding celebrations of their beloved son</p><div class="event-couple"><span class="event-couple-name">Advitiya</span><span class="event-couple-connector">With</span><span class="event-couple-name">Rashi</span><span class="event-couple-note">D/o Mrs. Supriya &amp; Mr. Ravinder Pal Singh</span></div><ul class="event-meta"><li><b>◷</b> Sehra Bandi, 5:15 PM onwards</li><li><b>⌖</b> 1043 Sector-7, Panchkula</li><li><b>◷</b> Barat Assembly, 7:30 PM</li><li><b>⌖</b> Westwood Resort, Dhakoli, Kalka-Zkp Highway</li></ul><div class="event-actions"><a class="text-link" target="_blank" rel="noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=30.662998690237384%2C76.84277034417744">Get directions to Westwood Resort</a><a class="text-link" target="_blank" rel="noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=30.709776861461485%2C76.84533227116451">Get directions to Sehra Bandi</a></div></div></div>
+          </details>
         </div>
       </div>
     </section>
@@ -405,7 +425,7 @@
           <header class="section-heading">
             <p class="eyebrow">Kindly respond</p>
             <h2>Will you join us?</h2>
-            <p>Let us know if we can save you a seat.</p>
+            <p>Please let us know which celebrations you will be joining, so that we can welcome you warmly</p>
           </header>
           <form id="rsvp-form">
             <div class="attending" role="radiogroup" aria-label="Will you attend?">
@@ -416,7 +436,15 @@
               <div class="field full"><label for="guest-name">Your name *</label><input id="guest-name" name="name" autocomplete="name" required placeholder="Name"></div>
               <div class="field"><label for="guest-count">Number of guests *</label><select id="guest-count" name="guests" required><option value="1">1 guest</option><option value="2">2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option><option value="6">6 guests</option></select></div>
               <div class="field"><label for="guest-phone">Mobile number</label><input id="guest-phone" name="phone" type="tel" autocomplete="tel" placeholder="Optional"></div>
-              <div class="field full"><label for="guest-events">Which celebrations?</label><select id="guest-events" name="events"><option>All celebrations</option><option>Haldi</option><option>Mehndi</option><option>Sangeet</option><option>Wedding</option><option>Reception</option></select></div>
+              <fieldset class="celebration-field">
+                <legend>Which celebrations will you attend?</legend>
+                <label class="celebration-option celebration-option--all"><input id="all-events" type="checkbox"><span>All celebrations</span></label>
+                <div class="celebration-options">
+                  <label class="celebration-option"><input type="checkbox" name="events" value="Kirtan"><span>Kirtan</span></label>
+                  <label class="celebration-option"><input type="checkbox" name="events" value="Shagun & Sangeet"><span>Shagun &amp; Sangeet</span></label>
+                  <label class="celebration-option"><input type="checkbox" name="events" value="Wedding"><span>Wedding</span></label>
+                </div>
+              </fieldset>
             </div>
             <button class="submit-btn" type="submit">Send your RSVP</button>
             <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
@@ -430,10 +458,9 @@
       <p class="closing-names">Advitiya &amp; Rashi</p>
       <div class="divider" aria-hidden="true">❦ &nbsp; ✿ &nbsp; ❦</div>
       <p class="closing-detail">Thank you for celebrating with us</p>
-      <p class="closing-detail">4 March 2027 · Jaisalmer</p>
+      <p class="closing-detail">4 March 2027</p>
     </section>
   </main>
-  <footer>With love, Advitiya &amp; Rashi · 2027</footer>
 
   <div class="floating-lantern-field" aria-hidden="true">
     <div class="floating-lantern" style="--left:9%;--size:clamp(48px,7vw,92px);--duration:22s;--delay:-8s;--mid-drift:-30px;--drift:-68px;--twist:-8deg"><img class="floating-lantern__art" src="assets/lamp.svg" alt=""></div>
@@ -506,6 +533,18 @@
       menuButton.textContent = '☰';
     }));
 
+    const allEventsCheckbox = document.querySelector('#all-events');
+    const eventCheckboxes = [...document.querySelectorAll('.celebration-options input[name="events"]')];
+    allEventsCheckbox.addEventListener('change', () => {
+      eventCheckboxes.forEach((checkbox) => { checkbox.checked = allEventsCheckbox.checked; });
+      allEventsCheckbox.indeterminate = false;
+    });
+    eventCheckboxes.forEach((checkbox) => checkbox.addEventListener('change', () => {
+      const selectedCount = eventCheckboxes.filter((item) => item.checked).length;
+      allEventsCheckbox.checked = selectedCount === eventCheckboxes.length;
+      allEventsCheckbox.indeterminate = selectedCount > 0 && selectedCount < eventCheckboxes.length;
+    }));
+
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -534,15 +573,46 @@
     lightbox.addEventListener('click', (event) => { if (event.target === lightbox) closeLightbox(); });
     document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeLightbox(); });
 
-    document.querySelector('#rsvp-form').addEventListener('submit', (event) => {
+    document.querySelector('#rsvp-form').addEventListener('submit', async (event) => {
       event.preventDefault();
       const form = event.currentTarget;
-      const name = new FormData(form).get('name').trim();
-      const attending = new FormData(form).get('attending') === 'yes';
-      document.querySelector('#form-message').textContent = attending
-        ? `Thank you, ${name} — your response is noted. We look forward to celebrating with you!`
-        : `Thank you for letting us know, ${name}. You'll be with us in spirit.`;
-      form.querySelector('.submit-btn').textContent = 'Response received';
+      const formData = new FormData(form);
+      const submitButton = form.querySelector('.submit-btn');
+      const message = document.querySelector('#form-message');
+      const guestName = String(formData.get('name') || '').trim();
+      const payload = {
+        name: guestName,
+        attending: formData.get('attending'),
+        guests: formData.get('guests'),
+        phone: String(formData.get('phone') || '').trim(),
+        events: formData.getAll('events')
+      };
+
+      submitButton.disabled = true;
+      submitButton.textContent = 'Sending…';
+      message.textContent = '';
+
+      try {
+        await fetch('https://script.google.com/macros/s/AKfycbzQCxkg3h8YMSLZQU7-C5wE3lWCOzxRKa7eQYiq_uFxJ98iF8EpgS9ivMgDzBJcVlk/exec', {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        message.textContent = payload.attending === 'yes'
+          ? `Thank you, ${guestName} — your RSVP has been sent. We look forward to celebrating with you!`
+          : `Thank you for letting us know, ${guestName}. Your response has been sent.`;
+        submitButton.textContent = 'RSVP sent';
+        form.reset();
+        allEventsCheckbox.checked = false;
+        allEventsCheckbox.indeterminate = false;
+      } catch (error) {
+        console.error('Could not submit RSVP:', error);
+        message.textContent = 'Sorry, your RSVP could not be sent. Please try again.';
+        submitButton.disabled = false;
+        submitButton.textContent = 'Send your RSVP';
+      }
     });
 
     const scratchCard = document.querySelector('#scratch-card');
